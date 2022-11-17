@@ -2,7 +2,8 @@ Schema
 
 [Link to diagram](https://dbdiagram.io/d/6373e6bfc9abfc611172e5e7?fbclid=IwAR1MXvLV8_cjBDG_91Rm6Vw0epnVM2uXhQ5IfI2VUdhL5AiFKCX5_XFhZIU)
 
-![Untitled (15)](https://user-images.githubusercontent.com/77173456/202045149-c5c42fce-2992-4407-bbfe-2c6544b7f608.png)
+![Untitled (17)](https://user-images.githubusercontent.com/77173456/202321140-55617823-d89a-4876-b17d-fcd6be325012.png)
+
 
 ### users
 |column name    | data type          | constraints  |
@@ -15,6 +16,8 @@ Schema
 | username | varchar(3:30) | nullable, defaults to email |
 | pronouns | enum | nullable |
 | about | text(500) | nullable |
+| website | text(500) | nullable |
+| age | integer(3) | not null |
 | profile_visits | integer | default 0 |
 | gender | enum | nullable |
 | language | enum | nullable |
