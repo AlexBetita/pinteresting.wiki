@@ -616,3 +616,653 @@ logs them out.
       "message": "User does not exist"
     }
     ```
+
+
+## Follows
+
+### Get all followers of user
+
+Returns all the followers.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/users/<int:user_id>/followers
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "followers":[
+        {
+          "id": 2,
+		  "first_name" : "user2",
+	  	  "last_name" : "first",
+		  "profile_pic" : "https://user2profile.png",
+        },
+		{
+          "id": 3,
+		  "first_name" : "alex",
+	  	  "last_name" : "betita",
+		  "profile_pic" : "https://alexbetita.png",
+        },
+		{
+          "id": 3,
+		  "first_name" : "john",
+	  	  "last_name" : "doe",
+		  "profile_pic" : "https://johndoe.png",
+        }
+      ],
+	  "num_of_followers": 3
+    }
+    ```
+
+* Error Response
+  * User does not exist
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User does not exist"
+    }
+    ```
+
+### Get all following of user
+
+Returns users following information.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/users/<int:user_id>/following
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "following":[
+        {
+          "id": 2,
+		  "first_name" : "user2",
+	  	  "last_name" : "first",
+		  "profile_pic" : "https://user2profile.png",
+        },
+		{
+          "id": 3,
+		  "first_name" : "alex",
+	  	  "last_name" : "betita",
+		  "profile_pic" : "https://alexbetita.png",
+        },
+		{
+          "id": 3,
+		  "first_name" : "john",
+	  	  "last_name" : "doe",
+		  "profile_pic" : "https://johndoe.png",
+        }
+      ],
+	 "num_of_following": 3
+    }
+    ```
+
+* Error Response
+  * User does not exist
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User does not exist"
+    }
+    ```
+
+### Follow a user
+
+Follow a user.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/users/<int:user_id>/follow
+  * Headers:
+    * Content-Type: application/json
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body
+
+    ```json
+    {
+      "message": "Successfully followed user"
+    }
+
+* Error Response
+  * User already following this user
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Already following this user"
+    }
+    ```
+
+* Error Response
+  * User does not exist
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User does not exist"
+    }
+    ```
+
+### Unfollow a user
+
+Unfollow a user.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/users/<int:user_id>/unfollow
+  * Headers:
+    * Content-Type: application/json
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body
+
+    ```json
+    {
+      "message": "Successfully unfollowed user"
+    }
+
+* Error Response
+  * Unable to unfollow a user who isn't followed
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Unable to unfollow a user who isn't followed"
+    }
+    ```
+
+* Error Response
+  * User does not exist
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User does not exist"
+    }
+    ```
+
+## Pins
+
+### Get all pins
+
+Returns all the pins.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/pins
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "pins":[
+        {
+			"id" : 1,
+			"media_url" : "https://i.pinimg.com/originals/c2/1c/15/c21c15271b1a73f15cab2d152563afb4.jpg",
+			"title" : "pokeball",
+			"createdAt": "2021-11-19 20:39:36",
+     	 	"updatedAt": "2021-11-19 20:39:36",
+			"user" : {
+				"id" : 1,
+				"first_name" : "Demolition",
+				"last_name" : "Demo",
+				"profile_pic" : "demoliton.png"
+			},
+			"topic" : "games"
+        },
+		{
+			"id" : 2,
+			"media_url" : "https://i.pinimg.com/originals/6d/2c/54/6d2c54126dae331528fc2af6b43acfa1.jpg",
+			"title" : "rando_pic",
+			"createdAt": "2021-11-19 20:39:36",
+      		"updatedAt": "2021-11-19 20:39:36",
+			"user" : {
+				"id" : 1,
+				"first_name" : "Demolition",
+				"last_name" : "Demo",
+				"profile_pic" : "demoliton.png"
+			},
+			"topic" : "sports"
+        },
+		{
+			"id" : 3,
+			"media_url" : "https://3121c1231.jpg",
+			"title" : "test",
+			"createdAt": "2021-11-19 20:39:36",
+      		"updatedAt": "2021-11-19 20:39:36",
+			"user" : {
+				"id" : 1,
+				"first_name" : "Demolition",
+				"last_name" : "Demo",
+				"profile_pic" : "demoliton.png"
+			},
+			"topic" : "fashion"
+        }
+      ],
+	  "num_of_pins": 3
+    }
+    ```
+
+### Get all pins of current user
+
+Returns all the current users pins.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/users/profile/pins
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "pins":[
+        {
+			"id" : 1,
+			"media_url" : "https://i.pinimg.com/originals/c2/1c/15/c21c15271b1a73f15cab2d152563afb4.jpg",
+			"title" : "pokeball",
+			"createdAt": "2021-11-19 20:39:36",
+      		"updatedAt": "2021-11-19 20:39:36",
+			"topic" : "games"
+        },
+		{
+			"id" : 2,
+			"media_url" : "https://i.pinimg.com/originals/6d/2c/54/6d2c54126dae331528fc2af6b43acfa1.jpg",
+			"title" : "rando_pic",
+			"createdAt": "2021-11-19 20:39:36",
+      		"updatedAt": "2021-11-19 20:39:36",
+			"topic" : "games"
+        },
+		{
+			"id" : 2,
+			"media_url" : "https://3121c1231.jpg",
+			"title" : "test",
+			"createdAt": "2021-11-19 20:39:36",
+      		"updatedAt": "2021-11-19 20:39:36",
+			"topic" : "games"
+        }
+      ],
+	  "num_of_pins": 3
+    }
+    ```
+
+### Get all pins from a user
+
+Returns all from a users id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/users/<int:id>/pins
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+	  "user": {
+		"id" : 2,
+		"first_name" : "v",
+		"last_name" : "juniper",
+		"username" : "juniperv",
+		"website" : "https://junpier.com",
+		"about" : "check out my pins",
+		"profile_visits" : 10,
+		"profile_pic" : "https://juniperv.png"
+	  },
+	  "num_of_followers": 10,
+	  "num_of_following": 20,
+      "pins":[
+        {
+			"id" : 1,
+			"media_url" : "https://i.pinimg.com/originals/c2/1c/15/c21c15271b1a73f15cab2d152563afb4.jpg",
+			"title" : "pokeball",
+			"createdAt": "2021-11-19 20:39:36",
+      		"updatedAt": "2021-11-19 20:39:36",
+			"topic" : "games"
+        },
+		{
+			"id" : 2,
+			"media_url" : "https://i.pinimg.com/originals/6d/2c/54/6d2c54126dae331528fc2af6b43acfa1.jpg",
+			"title" : "rando_pic",
+			"createdAt": "2021-11-19 20:39:36",
+      		"updatedAt": "2021-11-19 20:39:36",
+			"topic" : "games"
+        },
+		{
+			"id" : 2,
+			"media_url" : "https://3121c1231.jpg",
+			"title" : "test",
+			"createdAt": "2021-11-19 20:39:36",
+      		"updatedAt": "2021-11-19 20:39:36",
+			"topic" : "games"
+        }
+      ],
+	  "num_of_pins": 3
+    }
+    ```
+
+* Error Response
+  * User does not exist
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User does not exist"
+    }
+    ```
+
+### Get details of a pin from pin id
+
+Return details of a pin from pin id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/pins/<int:pin_id>
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+	  "user" : {
+		"id" : 1,
+		"first_name" : "Demolition",
+		"last_name" : "demo",
+		"profile_pic" : "https://demolition.png"
+	  },
+      "pin": {
+		"id" : 1,
+		"link" : "media.com",
+		"media_url" : "https://i.pinimg.com/originals/c2/1c/15/c21c15271b1a73f15cab2d152563afb4.jpg",
+		"title" : "pokeball",
+		"description": "a tool for catching pokemon",
+		"alt_text": "alternative text",
+		"website" : "media.com",
+		"pin_clicks" : 20,
+		"impressions": 3,
+		"saves" : 4,
+		"is_commentable" : true,
+		"notes_to_self" : "this a pokeball",
+		"board_only" : false,
+		"createdAt": "2021-11-19 20:39:36",
+		"updatedAt": "2021-11-19 20:39:36",
+      },
+	  "topic" : "games",
+	  "board" : {
+		"id" : 1,
+		"is_secret" : false,
+		"name" : "HOME"
+	  }
+    }
+    ```
+
+### Create a pin
+
+Create a pin and returns pin information
+
+* Require Authentication: true
+* Request
+  * Method: post
+  * URL: /api/pins
+  * Body:
+
+    ```json
+    {
+		"link" : "media.com",
+		"media_url" : "https://i.pinimg.com/originals/c2/1c/15/c21c15271b1a73f15cab2d152563afb4.jpg",
+		"title" : "pokeball",
+		"description": "a tool for catching pokemon",
+		"alt_text": "alternative text",
+		"website": "media.com",
+		"is_commentable" : true,
+		"notes_to_self" : "this a pokeball",
+		"board_only" : false,
+		"topic" : "games",
+		"board" : "profile" // has to exist
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "pin": {
+		"id" : 1,
+		"link" : "media.com",
+		"media_url" : "https://i.pinimg.com/originals/c2/1c/15/c21c15271b1a73f15cab2d152563afb4.jpg",
+		"title" : "pokeball",
+		"description": "a tool for catching pokemon",
+		"alt_text": "alternative text",
+		"website": "media.com",
+		"pin_clicks" : 0,
+		"impressions": 0,
+		"saves" : 0,
+		"is_commentable" : true,
+		"notes_to_self" : "this a pokeball",
+		"board_only" : false,
+		"createdAt": "2021-11-19 20:39:36",
+		"updatedAt": "2021-11-19 20:39:36",
+      },
+	  "topic" : "games",
+	  "board" : {
+		"id" : 1,
+		"is_secret" : false,
+		"name" : "profile"
+	  }
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+		"boards" : "Not a valid board",
+		"media_url" : "An Image is required to make a pin",
+		"title" : "Title must be less than 100 characters",
+		"description" : "Description less than 500 characters",
+		"website" : "Website must be a valid website",
+		"alt_text" : "Alt Text must be less than 500 characters",
+		"is_commentable" : "Must be a valid value, either true or false"
+      }
+    }
+    ```
+
+
+### Edit details of a pin from id
+
+Edit details of a pin from id.
+
+* Require Authentication: true
+* Require proper authorization: Current User must be the owner of the pin
+* Request
+  * Method: PUT
+  * URL: /api/pins/<int:pin_id>
+  * Body:
+
+   ```json
+    {
+		"boards" : "",
+		"title" : "new title",
+		"description" : "new description",
+		"website" : "https://new_title.com",
+		"alt_text" : "new text",
+		"notes_to_self" : "here is new note",
+		"is_commentable" : false
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+		"id" : 1,
+		"link" : "media.com",
+		"media_url" : "https://i.pinimg.com/originals/c2/1c/15/c21c15271b1a73f15cab2d152563afb4.jpg",
+		"title" : "new title",
+		"description": "new description",
+		"alt_text": "new text",
+		"impressions": 3,
+		"saves" : 4,
+		"is_commentable" : false,
+		"notes_to_self" : "here is new note",
+		"board_only" : false,
+		"createdAt": "2021-11-19 20:39:36",
+		"updatedAt": "2021-11-19 20:39:36",
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+		"boards" : "Not a valid board",
+		"title" : "Title must be less than 100 characters",
+		"description" : "Description less than 500 characters",
+		"website" : "Website must be a valid website",
+		"alt_text" : "Alt Text must be less than 500 characters",
+		"is_commentable" : "Must be a valid value, either true or false"
+      }
+    }
+    ```
+
+* Error Response
+  * Pin does not exist
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Pin does not exist"
+    }
+    ```
+
+### Delete a pin
+
+Delete a pin.
+
+* Require Authentication: true
+* Require proper authorization: Current User must be the owner of the pin
+* Request
+  * Method: DELETE
+  * URL: /api/pins/<int:pin_id>
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+		"message" : "Successfully deleted"
+    }
+    ```
+
+* Error Response
+  * Pin does not exist
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Pin does not exist"
+    }
+    ```
