@@ -116,7 +116,7 @@ Schema
 |column name| data type| constraints|
 |-------|-------|------|
 | id    | int | primary key, auto increment|
-| name | varchar | not null |
+| name | varchar(50) | not null |
 | board_cover | varchar | not null |
 | is_secret | boolean | default false |
 | user_id | integer | not null, FK(boards.user_id < users.id) |
