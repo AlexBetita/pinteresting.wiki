@@ -2,7 +2,7 @@ Schema
 
 [Link to diagram](https://dbdiagram.io/d/6373e6bfc9abfc611172e5e7?fbclid=IwAR1MXvLV8_cjBDG_91Rm6Vw0epnVM2uXhQ5IfI2VUdhL5AiFKCX5_XFhZIU)
 
-![Untitled (20)](https://user-images.githubusercontent.com/77173456/202534867-3034bac2-c48f-4911-89c1-40b335784c50.png)
+![Untitled (21)](https://user-images.githubusercontent.com/77173456/202550469-2cff4ae6-7829-49dd-b4bd-2732244d529a.png)
 
 ### users
 |column name    | data type          | constraints  |
@@ -34,6 +34,7 @@ Schema
 | title | varchar | nullable |
 | description | text(500) | nullable |
 | alt_text | text(500) | nullable |
+| website | varchar | nullable |
 | pin_clicks | integer | default 0 |
 | impressions | integer | default 0 |
 | saves | integer | default 0 |
