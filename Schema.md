@@ -2,7 +2,7 @@ Schema
 
 [Link to diagram](https://dbdiagram.io/d/6373e6bfc9abfc611172e5e7?fbclid=IwAR1MXvLV8_cjBDG_91Rm6Vw0epnVM2uXhQ5IfI2VUdhL5AiFKCX5_XFhZIU)
 
-![Untitled (21)](https://user-images.githubusercontent.com/77173456/202550469-2cff4ae6-7829-49dd-b4bd-2732244d529a.png)
+![Untitled (22)](https://user-images.githubusercontent.com/77173456/202576732-b0683399-fb59-4091-9595-e789195ff72a.png)
 
 ### users
 |column name    | data type          | constraints  |
@@ -94,6 +94,7 @@ Schema
 |column name| data type| constraints|
 |-------|-------|------|
 | id    | int | primary key, auto increment|
+| saved | boolean | default true |
 | pin_id | integer | not null, FK(savedpins.pin_id < pins.id) |
 | user_id | integer | not null, FK(savedpins.user_id < users.id) |
 
