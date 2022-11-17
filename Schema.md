@@ -2,7 +2,7 @@ Schema
 
 [Link to diagram](https://dbdiagram.io/d/6373e6bfc9abfc611172e5e7?fbclid=IwAR1MXvLV8_cjBDG_91Rm6Vw0epnVM2uXhQ5IfI2VUdhL5AiFKCX5_XFhZIU)
 
-![Untitled (22)](https://user-images.githubusercontent.com/77173456/202576732-b0683399-fb59-4091-9595-e789195ff72a.png)
+![Untitled (23)](https://user-images.githubusercontent.com/77173456/202579493-5d14d5f3-a125-4c2d-aba5-35b8180c1bb7.png)
 
 ### users
 |column name    | data type          | constraints  |
@@ -117,6 +117,7 @@ Schema
 |-------|-------|------|
 | id    | int | primary key, auto increment|
 | name | varchar | not null |
+| board_cover | varchar | not null |
 | is_secret | boolean | default false |
 | user_id | integer | not null, FK(boards.user_id < users.id) |
 | pin_id| integer | not null, FK(boards.pin_id < pins.id) |
