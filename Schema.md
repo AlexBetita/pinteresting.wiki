@@ -2,7 +2,7 @@ Schema
 
 [Link to diagram](https://dbdiagram.io/d/6373e6bfc9abfc611172e5e7?fbclid=IwAR1MXvLV8_cjBDG_91Rm6Vw0epnVM2uXhQ5IfI2VUdhL5AiFKCX5_XFhZIU)
 
-![Untitled (23)](https://user-images.githubusercontent.com/77173456/202579493-5d14d5f3-a125-4c2d-aba5-35b8180c1bb7.png)
+![Untitled (24)](https://user-images.githubusercontent.com/77173456/202585423-1c96761f-d51f-4b34-8a26-b07366f44d3e.png)
 
 ### users
 |column name    | data type          | constraints  |
@@ -40,7 +40,7 @@ Schema
 | saves | integer | default 0 |
 | is_commentable | boolean | default true |
 | notes_to_self | varchar | nullable |
-| board_only | boolean | default false |
+| board_id | integer| not null, FK(boards.id < pins.board_id) |
 
 ### follows
 |column name| data type| constraints|
