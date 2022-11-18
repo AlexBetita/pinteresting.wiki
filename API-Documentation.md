@@ -1,5 +1,3 @@
-## API Documentation
-
 ## USER AUTHENTICATION/AUTHORIZATION
 
 ### All endpoints that require authentication
@@ -1123,7 +1121,7 @@ Return details of a pin from pin id.
 		"saves" : 4,
 		"is_commentable" : true,
 		"notes_to_self" : "this a pokeball",
-		"board_only" : false,
+		"board_id" : 1,
 		"created_on": "2021-11-19 20:39:36",
 		"updated_on": "2021-11-19 20:39:36",
       },
@@ -1157,7 +1155,6 @@ Create a pin and returns pin information
 		"website": "media.com",
 		"is_commentable" : true,
 		"notes_to_self" : "this a pokeball",
-		"board_only" : false,
 		"topic" : "games",
 		"board" : "profile" // has to exist
     }
