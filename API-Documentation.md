@@ -588,7 +588,7 @@ logs them out.
 * Require Authentication: true
 * Request
   * Method: DELETE
-  * URL: /api/users/delete
+  * URL: /api/users
   * Headers:
     * Content-Type: application/json
   * Body: none
@@ -652,7 +652,7 @@ Returns all the followers.
 		  "profile_pic" : "https://alexbetita.png",
         },
 		{
-          "id": 3,
+          "id": 4,
 		  "first_name" : "john",
 	  	  "last_name" : "doe",
 		  "profile_pic" : "https://johndoe.png",
@@ -707,7 +707,7 @@ Returns users following information.
 		  "profile_pic" : "https://alexbetita.png",
         },
 		{
-          "id": 3,
+          "id": 4,
 		  "first_name" : "john",
 	  	  "last_name" : "doe",
 		  "profile_pic" : "https://johndoe.png",
@@ -896,6 +896,73 @@ Returns all the pins.
     }
     ```
 
+### Get all saved pins
+
+Returns all the pins that were saved from the current user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/pins/saved
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "pins":[
+        {
+			"id" : 1,
+			"media_url" : "https://i.pinimg.com/originals/c2/1c/15/c21c15271b1a73f15cab2d152563afb4.jpg",
+			"title" : "pokeball",
+			"createdAt": "2021-11-19 20:39:36",
+     	 	"updatedAt": "2021-11-19 20:39:36",
+			"user" : {
+				"id" : 1,
+				"first_name" : "Demolition",
+				"last_name" : "Demo",
+				"profile_pic" : "demoliton.png"
+			},
+			"topic" : "games"
+        },
+		{
+			"id" : 2,
+			"media_url" : "https://i.pinimg.com/originals/6d/2c/54/6d2c54126dae331528fc2af6b43acfa1.jpg",
+			"title" : "rando_pic",
+			"createdAt": "2021-11-19 20:39:36",
+      		"updatedAt": "2021-11-19 20:39:36",
+			"user" : {
+				"id" : 1,
+				"first_name" : "Demolition",
+				"last_name" : "Demo",
+				"profile_pic" : "demoliton.png"
+			},
+			"topic" : "sports"
+        },
+		{
+			"id" : 3,
+			"media_url" : "https://3121c1231.jpg",
+			"title" : "test",
+			"createdAt": "2021-11-19 20:39:36",
+      		"updatedAt": "2021-11-19 20:39:36",
+			"user" : {
+				"id" : 1,
+				"first_name" : "Demolition",
+				"last_name" : "Demo",
+				"profile_pic" : "demoliton.png"
+			},
+			"topic" : "fashion"
+        }
+      ],
+	  "num_of_pins": 3
+    }
+    ```
+
+
 ### Get all pins of current user
 
 Returns all the current users pins.
@@ -932,7 +999,7 @@ Returns all the current users pins.
 			"topic" : "games"
         },
 		{
-			"id" : 2,
+			"id" : 3,
 			"media_url" : "https://3121c1231.jpg",
 			"title" : "test",
 			"createdAt": "2021-11-19 20:39:36",
@@ -944,9 +1011,9 @@ Returns all the current users pins.
     }
     ```
 
-### Get all pins from a user
+### Get all pins of from a user
 
-Returns all from a users id.
+Returns all pins from a users id.
 
 * Require Authentication: true
 * Request
@@ -992,7 +1059,7 @@ Returns all from a users id.
 			"topic" : "games"
         },
 		{
-			"id" : 2,
+			"id" : 3,
 			"media_url" : "https://3121c1231.jpg",
 			"title" : "test",
 			"createdAt": "2021-11-19 20:39:36",
@@ -1061,6 +1128,7 @@ Return details of a pin from pin id.
 	  "topic" : "games",
 	  "board" : {
 		"id" : 1,
+		"board_cover" : "https://i.pinimg.com/originals/c2/1c/	15/c21c15271b1a73f15cab2d152563afb4.jpg",
 		"is_secret" : false,
 		"name" : "HOME"
 	  }
@@ -1073,7 +1141,7 @@ Create a pin and returns pin information
 
 * Require Authentication: true
 * Request
-  * Method: post
+  * Method: POST
   * URL: /api/pins
   * Body:
 
@@ -1114,13 +1182,14 @@ Create a pin and returns pin information
 		"saves" : 0,
 		"is_commentable" : true,
 		"notes_to_self" : "this a pokeball",
-		"board_only" : false,
+		"board_id" : 1,
 		"createdAt": "2021-11-19 20:39:36",
 		"updatedAt": "2021-11-19 20:39:36",
       },
 	  "topic" : "games",
 	  "board" : {
 		"id" : 1,
+		"board_cover" : "https://i.pinimg.com/originals/c2/1c/	15/c21c15271b1a73f15cab2d152563afb4.jpg",
 		"is_secret" : false,
 		"name" : "profile"
 	  }
@@ -1163,7 +1232,7 @@ Edit details of a pin from id.
 
    ```json
     {
-		"boards" : "",
+		"boards" : "profile",
 		"title" : "new title",
 		"description" : "new description",
 		"website" : "https://new_title.com",
@@ -1191,9 +1260,15 @@ Edit details of a pin from id.
 		"saves" : 4,
 		"is_commentable" : false,
 		"notes_to_self" : "here is new note",
-		"board_only" : false,
+		"board_id" : 1,
 		"createdAt": "2021-11-19 20:39:36",
 		"updatedAt": "2021-11-19 20:39:36",
+		"board" : {
+			"id" : 1,
+			"board_cover" : "https://i.pinimg.com/originals/c2/1c/	15/c21c15271b1a73f15cab2d152563afb4.jpg",
+			"is_secret" : false,
+			"name" : "profile"
+	  	}
     }
     ```
 
@@ -1219,17 +1294,16 @@ Edit details of a pin from id.
     ```
 
 * Error Response
-  * Pin does not exist
-  * Status Code: 403
+  * Pin couldn't be found
+  * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "message": "Pin does not exist"
+      "message": "Pin couldn't be found"
     }
-    ```
 
 ### Delete a pin
 
@@ -1255,7 +1329,43 @@ Delete a pin.
     ```
 
 * Error Response
-  * Pin does not exist
+  * Pin couldn't be found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Pin couldn't be found"
+    }
+    ```
+
+### Save a pin based on pin id
+
+Save a pin based on pin id.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/pins/<int:pin_id>/save
+  * Headers:
+    * Content-Type: application/json
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body
+
+    ```json
+    {
+      "message": "Successfully saved pin"
+    }
+
+* Error Response
+  * User already following this user
   * Status Code: 403
   * Headers:
     * Content-Type: application/json
@@ -1263,6 +1373,482 @@ Delete a pin.
 
     ```json
     {
-      "message": "Pin does not exist"
+      "message": "Already saved this pin"
+    }
+    ```
+
+* Error Response
+  * Pin couldn't be found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Pin couldn't be found"
+    }
+    ```
+
+### Unsave a pin based on pin id
+
+Unsave a pin based on pin id.
+
+* Require Authentication: true
+* Request
+  * Method: PUT
+  * URL: /api/pins/<int:pin_id>/unsave
+  * Headers:
+    * Content-Type: application/json
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body
+
+    ```json
+    {
+      "message": "Successfully unsaved pin"
+    }
+
+* Error Response
+  * User already following this user
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Already unsaved this pin"
+    }
+    ```
+
+* Error Response
+  * Pin couldn't be found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Pin couldn't be found"
+    }
+    ```
+
+
+### Add a pin to a board by id
+
+Add a pin to a board by id
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/pin/<id:pin_id>/board
+  * Body:
+
+    ```json
+    {
+		"board_id" : 1
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+		"id" : 1,
+		"media_url" : "pin1.img",
+		"user" : {
+			"id" : 1,
+			"first_name" : "Demolition",
+			"last_name" : "demo"
+		}
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+		"pin_id" : "Invalid pin id"
+      }
+    }
+    ```
+
+* Error Response:
+  * Board couldn't be found
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Board couldn't be found"
+    }
+    ```
+
+* Error Response:
+  * Pin couldn't be found
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Pin couldn't be found"
+    }
+    ```
+
+## Boards
+
+### Get all boards from current user
+
+Get all boards from the current user and return with pin information.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/users/profile/boards
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+	  "boards": [
+			{
+				"id" : 1,
+				"name": "demo_board",
+				"board_cover" : "pin1.png",
+				"is_secret" : false,
+				"num_of_pins": 3,
+				"images" : [
+					"pin1.png", "pin2.png", "pin3.jpeg"
+				]
+			},
+			{
+				"id" : 2,
+				"name": "demo_board2",
+				"board_cover" : "pin4.png",
+				"is_secret" : false,
+				"num_of_pins": 10,
+				"images" : [
+					"pin1.png", "pin2.png", "pin3.jpeg"
+				]
+			},
+	  ]
+    }
+    ```
+
+### Get all boards from a user id
+
+Get all boards from the current user and return with pin information.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/boards/<int:user_id>
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+		"user": {
+			"id" : 2,
+			"first_name" : "v",
+			"last_name" : "juniper",
+			"username" : "juniperv",
+			"website" : "https://junpier.com",
+			"about" : "check out my pins",
+			"profile_visits" : 10,
+			"profile_pic" : "https://juniperv.png",
+			"num_of_followers": 100,
+			"num_of_following": 100
+		},
+		"boards": [
+			{
+				"id" : 1,
+				"name": "demo_board",
+				"board_cover" : "pin1.png",
+				"is_secret" : false,
+				"num_of_pins": 3,
+				"images" : [
+					"pin1.png", "pin2.png", "pin3.jpeg"
+				]
+			},
+			{
+				"id" : 2,
+				"name": "demo_board2",
+				"board_cover" : "pin4.png",
+				"is_secret" : false,
+				"num_of_pins": 10,
+				"images" : [
+					"pin1.png", "pin2.png", "pin3.jpeg"
+				]
+			},
+		]
+    }
+    ```
+
+* Error Response
+  * User does not exist
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "User does not exist"
+    }
+    ```
+
+
+### Get all pins of from a board id
+
+Returns all pins from a board id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/boards/<int:board_id>
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "pins":[
+        {
+			"id" : 1,
+			"media_url" : "https://i.pinimg.com/originals/c2/1c/15/c21c15271b1a73f15cab2d152563afb4.jpg",
+			"title" : "pokeball",
+			"createdAt": "2021-11-19 20:39:36",
+      		"updatedAt": "2021-11-19 20:39:36",
+			"topic" : "games"
+        },
+		{
+			"id" : 2,
+			"media_url" : "https://i.pinimg.com/originals/6d/2c/54/6d2c54126dae331528fc2af6b43acfa1.jpg",
+			"title" : "rando_pic",
+			"createdAt": "2021-11-19 20:39:36",
+      		"updatedAt": "2021-11-19 20:39:36",
+			"topic" : "games"
+        },
+		{
+			"id" : 3,
+			"media_url" : "https://3121c1231.jpg",
+			"title" : "test",
+			"createdAt": "2021-11-19 20:39:36",
+      		"updatedAt": "2021-11-19 20:39:36",
+			"topic" : "games"
+        }
+      ],
+	  "num_of_pins": 3
+    }
+    ```
+
+* Error Response
+  * Board couldn't be found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Board couldn't be found"
+    }
+
+### Create a board
+
+Create a board and returns pin information
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/board
+  * Body:
+
+    ```json
+    {
+		"name" : "new board",
+		"is_secret" : false,
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+		"id" : 1,
+		"board_cover" : "",
+		"is_secret" : false,
+		"name" : "new board",
+		"createdAt": "2021-11-19 20:39:36",
+		"updatedAt": "2021-11-19 20:39:36",
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+		"name" : "Name must be between 1 and 50"
+      }
+    }
+    ```
+
+* Error Response:
+  * Board already exists
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Board already exists"
+    }
+    ```
+
+### Edit a board from id
+
+Edit a board from id and returns board information
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/board/<int:board_id>
+  * Body:
+
+    ```json
+    {
+		"board_cover" : "board_cover.png",
+		"name" : "edited_board",
+		"is_secret" : true
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+		"id" : 1,
+		"board_cover" : "board_cover.png",
+		"is_secret" : true,
+		"name" : "edited_board",
+		"createdAt": "2021-11-19 20:39:36",
+		"updatedAt": "2021-11-19 20:39:36",
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+		"name" : "Name must be between 1 and 50"
+      }
+    }
+    ```
+
+* Error Response:
+  * Board already exists
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Board already exists"
+    }
+    ```
+
+### Delete a board
+
+Delete a board.
+
+* Require Authentication: true
+* Require proper authorization: Current User must be the owner of the board
+* Request
+  * Method: DELETE
+  * URL: /api/board/<int:board_id>
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+		"message" : "Successfully deleted"
+    }
+    ```
+
+* Error Response
+  * Board couldn't be found
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Board couldn't be found"
     }
     ```
