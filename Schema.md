@@ -2,7 +2,7 @@ Schema
 
 [Link to diagram](https://dbdiagram.io/d/6373e6bfc9abfc611172e5e7?fbclid=IwAR1MXvLV8_cjBDG_91Rm6Vw0epnVM2uXhQ5IfI2VUdhL5AiFKCX5_XFhZIU)
 
-![Untitled (26)](https://user-images.githubusercontent.com/77173456/202604778-6dfc20d2-19bc-4087-9ca5-b3858aec9195.png)
+![Untitled (27)](https://user-images.githubusercontent.com/77173456/202613076-0e9d8a59-3a98-4915-a683-fcb9354811fd.png)
 
 ### users
 |column name    | data type          | constraints  |
@@ -48,6 +48,7 @@ Schema
 | id    | integer | primary key, auto increment|
 | follower_id | integer | not null, FK(follows.follower_id < users.id) |
 | followee_id | integer | not null, FK(follows.followee_id < users.id) |
+| is_following | integer | default true |
 | unique_room_id | integer | not null |
 
 ### messages
@@ -64,6 +65,7 @@ Schema
 | id    | integer | primary key, auto increment|
 | booard_id | integer | not null, FK(collaborators.board_id < boards.id ) |
 | user_id| integer | not null, FK(collaborators.user_id < users.id)  |
+| is_collaborating | boolean| default true |
 
 ### replies
 |column name| data type| constraints|
@@ -104,6 +106,7 @@ Schema
 | id    | int | primary key, auto increment|
 | user_id | integer | not null, FK(histories.user_id < users.id) |
 | pin_id | integer | not null, FK(histories.pin_id < pins.id) |
+| on_history | boolean| default true |
 
 ### user_topics
 |column name| data type| constraints|
@@ -111,6 +114,7 @@ Schema
 | id    | int | primary key, auto increment|
 | topic_id| integer | not null, FK(user_topics.topic_id < topics.id) |
 | user_id | integer | not null, FK(user_topics.user_id < users.id) |
+| has_topic | boolean | default true|
 
 ### boards
 |column name| data type| constraints|
