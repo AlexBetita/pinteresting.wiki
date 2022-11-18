@@ -2,8 +2,7 @@ Schema
 
 [Link to diagram](https://dbdiagram.io/d/6373e6bfc9abfc611172e5e7?fbclid=IwAR1MXvLV8_cjBDG_91Rm6Vw0epnVM2uXhQ5IfI2VUdhL5AiFKCX5_XFhZIU)
 
-![Untitled (25)](https://user-images.githubusercontent.com/77173456/202604646-f2f3f91a-353f-49c6-8728-223321764bd2.png)
-
+![Untitled (26)](https://user-images.githubusercontent.com/77173456/202604778-6dfc20d2-19bc-4087-9ca5-b3858aec9195.png)
 
 ### users
 |column name    | data type          | constraints  |
