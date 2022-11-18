@@ -2,7 +2,8 @@ Schema
 
 [Link to diagram](https://dbdiagram.io/d/6373e6bfc9abfc611172e5e7?fbclid=IwAR1MXvLV8_cjBDG_91Rm6Vw0epnVM2uXhQ5IfI2VUdhL5AiFKCX5_XFhZIU)
 
-![Untitled (24)](https://user-images.githubusercontent.com/77173456/202585423-1c96761f-d51f-4b34-8a26-b07366f44d3e.png)
+![Untitled (25)](https://user-images.githubusercontent.com/77173456/202604646-f2f3f91a-353f-49c6-8728-223321764bd2.png)
+
 
 ### users
 |column name    | data type          | constraints  |
@@ -90,13 +91,13 @@ Schema
 | pin_id | integer | not null, FK(comments.pin_id > pins.id) |
 | user_id | integer | not null, FK(comments.user_id > users.id) |
 
-### savedpins
+### saved_pins
 |column name| data type| constraints|
 |-------|-------|------|
 | id    | int | primary key, auto increment|
 | saved | boolean | default true |
-| pin_id | integer | not null, FK(savedpins.pin_id < pins.id) |
-| user_id | integer | not null, FK(savedpins.user_id < users.id) |
+| pin_id | integer | not null, FK(saved_pins.pin_id < pins.id) |
+| user_id | integer | not null, FK(saved_pins.user_id < users.id) |
 
 ### histories
 |column name| data type| constraints|
